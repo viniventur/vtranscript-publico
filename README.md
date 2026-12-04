@@ -46,8 +46,10 @@ vTranscript is a free Windows desktop app for your meetings.
 - It transcribes as the meeting happens and recognizes who is speaking by their voice.
 - It notices when a meeting starts (Teams, Zoom, Meet in the browser and others) and offers to record it, with a
   ready-made consent message to paste in the meeting chat.
-- It keeps every meeting with your notes, which take the main screen and accept Markdown. With your own OpenAI key, it
-  also writes the minutes, and you can correct them with a plain instruction.
+- It keeps every meeting with your notes, which take the main screen and accept Markdown, sorted into folders and with
+  its attachments (images, spreadsheets, PDFs).
+- With your own OpenAI key, it writes the minutes, which you can correct with a plain instruction, and answers questions
+  about the meeting in a chat, with a "What did I miss" button while the meeting happens.
 
 Transcription runs on your computer, on an NVIDIA graphics card or on the CPU, or through OpenAI's API. There is no
 account and no server. The interface is in Brazilian Portuguese. [Download the latest installer](../../releases/latest).
@@ -110,11 +112,13 @@ exportar depois.
 
 ## A chave da OpenAI
 
-A transcrição no computador não precisa de chave. A chave da OpenAI só entra em dois casos:
+A transcrição no computador não precisa de chave. A chave da OpenAI só entra em três casos:
 - **a ata;**
+- **o chat da reunião;**
 - **a transcrição pela nuvem,** se você a escolher.
 
-O pagamento vai para a sua conta na OpenAI, por uso. A ata de uma reunião de 1 hora custa uns US$ 0,07 no modelo padrão.
+O pagamento vai para a sua conta na OpenAI, por uso. Numa reunião de 1 hora, a ata custa uns US$ 0,07 no modelo padrão,
+e cada pergunta ao chat, uns US$ 0,003.
 
 1. **Crie uma conta na plataforma da OpenAI**, em [platform.openai.com](https://platform.openai.com). Ela é separada do
    ChatGPT: a assinatura do ChatGPT Plus não vale aqui.
@@ -161,11 +165,24 @@ custos mostra o que cada pedido custou, dia a dia, mês a mês.
   - Você escolhe o estilo (Conciso, Jornalístico ou Ata formal) e pode dar instruções só para aquela ata.
   - O "Parar e gerar ata" pede a ata quando a reunião termina. O "Parar", ao lado, para sem ela, e a ata se gera
     depois.
+- **Responde sobre a reunião,** com a [chave da OpenAI](#a-chave-da-openai).
+  - A barra embaixo do Ao vivo e da página da reunião recebe perguntas como "quem ficou de mandar o contrato?". A
+    resposta vem enquanto é escrita, com as falas citadas pela hora: o clique na citação mostra a fala na transcrição.
+  - Durante a reunião, o **O que eu perdi** resume os últimos 5 minutos, começando pelo que perguntaram ou pediram a
+    você. Os minutos se mudam em Configurações › Assistente.
+  - O `/` no começo do campo abre as receitas: o Resumo, os Próximos passos e o E-mail de follow-up.
+  - A resposta se copia ou vai para as notas, e as conversas ficam guardadas na reunião.
 - **Guarda cada reunião.**
   - A lista mostra a duração e quem falou, com o filtro pelo título ou pelas pessoas.
   - Tem destaques (citação, decisão, ação) e uma lixeira de 30 dias.
   - O Importar áudio transcreve gravações e vídeos que você já tem.
   - Se você pedir, o áudio fica guardado, com um player na página da reunião.
+- **Organiza em pastas.** As pastas ficam na barra lateral, e uma reunião entra em quantas você quiser, pelo
+  **Adicionar à pasta**: na lista, na página da reunião ou no Ao vivo, desde o começo. Com uma pasta aberta, o Importar
+  áudio já põe a reunião nela.
+- **Guarda os anexos.** A planilha que alguém mandou, o PDF da proposta, o print de um slide: eles entram pelo clipe,
+  arrastados do Windows ou colados com o `Ctrl+V`, até 100 MB cada. As imagens abrem no próprio app, e os outros
+  arquivos, no programa padrão do Windows.
 - **Exporta** em PDF, DOCX, Markdown, TXT ou SRT, com a ata, as notas, os destaques e a transcrição. Com o áudio
   guardado, também em MP3.
 - **Acha o que foi dito.** O `Ctrl+K` procura nas falas, nas notas, nas atas e nos títulos de todas as reuniões, sem
@@ -185,6 +202,8 @@ custos mostra o que cada pedido custou, dia a dia, mês a mês.
 | `Ctrl+Alt+T` | De qualquer lugar do Windows: começa a ouvir, ou para a reunião aberta |
 | `Ctrl+M` | Na janela, durante a reunião: marca o momento |
 | `Ctrl+K` | Na janela, de qualquer tela: abre a Buscar |
+| `Ctrl+V` | Na página da reunião ou no Ao vivo, com uma imagem copiada (um print): anexa à reunião |
+| `/` | No começo do campo do chat: as receitas |
 | `Ctrl+Alt+=` / `Ctrl+Alt+-` | Com o liquid glass: menos ou mais transparente |
 | `Ctrl+Alt+0` | Com o liquid glass: opaco |
 
@@ -197,13 +216,17 @@ notas e a ata que ainda não foram salvas.
 - **O áudio não sai do computador**, a não ser que você escolha a transcrição pela OpenAI.
 - **O áudio só fica guardado se você ligar essa opção**, em Configurações › Gravação. Ele sai sozinho 30 dias depois de
   gravado; o prazo se muda ali.
-- **À OpenAI, a ata leva só o texto:** a transcrição, com quem falou, as notas e as suas instruções (no Ajustar a ata,
-  também a ata como está). O áudio nunca vai. O pedido sai com o aviso para a OpenAI não guardar a resposta.
+- **À OpenAI, a ata e o chat levam só o texto:** a transcrição, com quem falou, as notas e as suas instruções (no
+  Ajustar a ata, também a ata como está; no chat, a pergunta, a ata e a conversa). O áudio e os anexos nunca vão. O
+  pedido sai com o aviso para a OpenAI não guardar a resposta.
 - **O aviso de reunião só lê.** Para saber que um app passou a usar o microfone, o vTranscript lê o que o próprio
   Windows registra para acender o ícone do microfone na barra de tarefas. Ele não escreve nada ali e não guarda o que
   leu. E não grava sozinho: a gravação só começa quando você clica em **Gravar** ou usa o `Ctrl+Alt+T`.
+- **Os anexos são cópias.** O original fica onde estava. O que veio da internet ou de um e-mail continua com a marca do
+  Windows, e o Office o abre no Modo Protegido. Um programa ou um script anexado não abre pelo app, só pela pasta.
 - **Os dados são seus.** Eles ficam em `%APPDATA%\br.com.viniciusventura.vtranscript\`: o banco (`vtranscript.db`, um
-  arquivo SQLite), a config, as vozes e o áudio guardado. O "Apagar de vez" apaga a reunião do banco de verdade.
+  arquivo SQLite), a config, as vozes, o áudio guardado e os anexos. O "Apagar de vez" apaga a reunião do banco de
+  verdade, e os anexos dela saem junto.
 
 ## Atualizar e desinstalar
 
@@ -222,8 +245,8 @@ notas e a ata que ainda não foram salvas.
 <summary><b>É de graça?</b></summary>
 <br>
 
-Sim, o app é gratuito. Só a OpenAI cobra, na sua conta de lá, pelo que você usar: a ata e, se você escolher, a transcrição
-pela nuvem.
+Sim, o app é gratuito. Só a OpenAI cobra, na sua conta de lá, pelo que você usar: a ata, o chat e, se você escolher, a
+transcrição pela nuvem.
 
 </details>
 
@@ -240,8 +263,8 @@ computadores. A placa de vídeo permite usar o large-v3-turbo, que erra menos no
 <summary><b>Meus dados vão para algum lugar?</b></summary>
 <br>
 
-Não, se você transcreve no computador e não gera a ata. A ata manda o texto da reunião à OpenAI, com a sua chave. Veja
-[Privacidade](#privacidade).
+Não, se você transcreve no computador e não usa a ata nem o chat. Os dois mandam o texto da reunião à OpenAI, com a sua
+chave. Veja [Privacidade](#privacidade).
 
 </details>
 
