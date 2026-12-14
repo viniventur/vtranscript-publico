@@ -12,9 +12,12 @@ Cada reunião fica guardada com as suas notas e a ata, sem robô na chamada e se
 <br>
 
 [![Baixar para Windows](https://img.shields.io/badge/Baixar_para_Windows-0088B0?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nbm9uZScgc3Ryb2tlPSd3aGl0ZScgc3Ryb2tlLXdpZHRoPScyLjQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgc3Ryb2tlLWxpbmVqb2luPSdyb3VuZCc+PHBhdGggZD0nTTEyIDN2MTInLz48cGF0aCBkPSdtNyAxMCA1IDUgNS01Jy8+PHBhdGggZD0nTTUgMjFoMTQnLz48L3N2Zz4=)](../../releases/latest)
+[![Baixar para Mac](https://img.shields.io/badge/Baixar_para_Mac-0088B0?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nbm9uZScgc3Ryb2tlPSd3aGl0ZScgc3Ryb2tlLXdpZHRoPScyLjQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgc3Ryb2tlLWxpbmVqb2luPSdyb3VuZCc+PHBhdGggZD0nTTEyIDN2MTInLz48cGF0aCBkPSdtNyAxMCA1IDUgNS01Jy8+PHBhdGggZD0nTTUgMjFoMTQnLz48L3N2Zz4=)](../../releases/latest)
 
 ![Windows 10 e 11](https://img.shields.io/badge/Windows-10%20%C2%B7%2011-4b4745?style=flat-square&labelColor=201E1D)
 ![Instalador de 93 MB](https://img.shields.io/badge/instalador-93%20MB-4b4745?style=flat-square&labelColor=201E1D)
+![macOS 15.5 ou mais novo, Apple Silicon](https://img.shields.io/badge/macOS-15.5%2B%20%C2%B7%20Apple%20Silicon-4b4745?style=flat-square&labelColor=201E1D)
+![DMG de 119 MB](https://img.shields.io/badge/DMG-119%20MB-4b4745?style=flat-square&labelColor=201E1D)
 ![Grátis](https://img.shields.io/badge/pre%C3%A7o-gr%C3%A1tis-4b4745?style=flat-square&labelColor=201E1D)
 ![Versão de teste](https://img.shields.io/badge/vers%C3%A3o-beta-4b4745?style=flat-square&labelColor=201E1D)
 
@@ -40,7 +43,7 @@ Cada reunião fica guardada com as suas notas e a ata, sem robô na chamada e se
 <summary><b>In English</b></summary>
 <br>
 
-vTranscript is a free Windows desktop app for your meetings.
+vTranscript is a free desktop app for your meetings, for Windows and for Macs with Apple Silicon.
 - It listens to your microphone and to the system audio: Meet, Teams, Zoom or any other app, with no bot joining the
   call.
 - It transcribes as the meeting happens and recognizes who is speaking by their voice.
@@ -52,8 +55,9 @@ vTranscript is a free Windows desktop app for your meetings.
   in a chat: about one meeting, with a "What did I miss" button while it happens, or about a folder, a selection or all
   of your meetings.
 
-Transcription runs on your computer, on an NVIDIA graphics card or on the CPU, or through OpenAI's API. There is no
-account and no server. The interface is in Brazilian Portuguese. [Download the latest installer](../../releases/latest).
+Transcription runs on your computer, on an NVIDIA graphics card (Windows only) or on the CPU, or through OpenAI's API.
+There is no account and no server. The interface is in Brazilian Portuguese.
+[Download the latest installer](../../releases/latest).
 
 </details>
 
@@ -65,6 +69,8 @@ alto-falantes. A transcrição fica no seu disco, ao lado das notas que você es
 exportar depois.
 
 ## Baixar e instalar
+
+### No Windows
 
 1. **Baixe** o `vTranscript_x.y.z_x64-setup.exe` na [página da versão mais recente](../../releases/latest).
 2. **Abra o instalador.** Ele instala só para você, sem pedir administrador, em `%LOCALAPPDATA%\vTranscript`.
@@ -92,6 +98,28 @@ exportar depois.
   - na placa de vídeo, reserve mais uns 4 GB; no processador, mais 0,5 GB;
   - os outros modelos, de 78 MB a 3,1 GB, só baixam se você escolher um deles em Configurações › Gravação.
 
+### No Mac
+
+1. **Baixe** o `vTranscript_x.y.z_aarch64.dmg` na [página da versão mais recente](../../releases/latest), abra-o e
+   **arraste o vTranscript para Aplicativos**.
+2. **Abra o vTranscript.** O macOS diz que não conseguiu verificar o app e não o abre: ele ainda não é notarizado pela
+   Apple.
+3. Em **Ajustes do Sistema › Privacidade e Segurança**, no fim da página, clique em **Abrir Mesmo Assim** ao lado do
+   vTranscript, digite a senha do Mac e clique em **Abrir Mesmo Assim** de novo no aviso seguinte.
+4. **Permita o microfone e a gravação do áudio do sistema**, que o macOS pergunta na primeira abertura. No passo Áudio,
+   o teste do áudio do sistema toca um som curto e confere que o vTranscript o ouviu. Se um teste não ouvir nada, o
+   **Abrir os Ajustes** leva ao lugar da permissão.
+
+> [!IMPORTANT]
+> A cada versão nova, os passos 2 e 3 se repetem, porque o DMG novo vem da internet. As permissões do microfone e do
+> áudio do sistema ficam. Quem usa a OpenAI responde de novo à pergunta do Keychain sobre a chave: **Permitir Sempre**,
+> com a senha do Mac.
+
+- **O sistema:** um Mac com Apple Silicon (M1 ou mais novo) e o macOS 15.5 ou mais novo.
+- **Onde transcrever:** no processador, com o modelo small, que a primeira abertura baixa (486 MB), ou na nuvem da
+  OpenAI. O large-v3-turbo fica no limite e pode não acompanhar a reunião ao vivo.
+- **O espaço em disco:** o app instalado ocupa uns 320 MB, mais o modelo escolhido.
+
 ## Primeiros passos
 
 1. **Teste o áudio.** A primeira abertura pede o microfone e o áudio do sistema, com um teste de volume de cada: fale, e
@@ -101,7 +129,7 @@ exportar depois.
    - Sem ela, ele sugere o processador, com o modelo small.
    - A nuvem da OpenAI não baixa nada, mas pede a [sua chave](#a-chave-da-openai) e manda o áudio para lá.
 3. **Ensine o vocabulário:** os nomes de pessoas e de clientes e as siglas que a transcrição deve escrever certo.
-4. **Comece a ouvir** com `Ctrl+Alt+T`, de qualquer lugar do Windows, ou pelo "Começar a ouvir".
+4. **Comece a ouvir** com `Ctrl+Alt+T` (no Mac, `⌃⌥T`), de qualquer lugar do sistema, ou pelo "Começar a ouvir".
    - A reunião online ouve o seu microfone e o áudio do sistema; a presencial, só o microfone.
    - Mudou no meio (alguém entrou pela chamada, ou a sala esvaziou)? Troque o tipo embaixo do título do Ao vivo: a
      reunião continua, sem parar de ouvir.
@@ -129,8 +157,8 @@ e cada pergunta ao chat, uns US$ 0,003. Uma pergunta sobre várias reuniões cus
    que começa com `sk-`: ela só aparece uma vez.
 4. **Cole a chave no vTranscript**, em Configurações › Assistente, e clique em **Testar**.
 
-A chave fica no Gerenciador de Credenciais do Windows, e não num arquivo. Em Configurações › Assistente, o histórico de
-custos mostra o que cada pedido custou, dia a dia, mês a mês.
+A chave fica no Gerenciador de Credenciais do Windows ou no Keychain do Mac, e não num arquivo. Em Configurações ›
+Assistente, o histórico de custos mostra o que cada pedido custou, dia a dia, mês a mês.
 
 ## O que ele faz
 
@@ -139,19 +167,20 @@ custos mostra o que cada pedido custou, dia a dia, mês a mês.
   - A tela é das suas notas: elas e a transcrição ficam em abas, e quem fala acende numa faixa de iniciais. O `Ctrl+M`
     marca um momento.
   - Numa reunião online com caixa de som, a fala dos outros não volta pelo microfone como se fosse sua.
-  - Na reunião presencial, só com o microfone, ele ouve sem os efeitos de áudio do Windows e não divide a mesma pessoa
-    em vários falantes.
+  - Na reunião presencial, só com o microfone, ele não divide a mesma pessoa em vários falantes e, no Windows, ouve sem
+    os efeitos de áudio do sistema.
   - O tipo da reunião (online ou presencial) troca no meio dela, sem parar de ouvir. A reunião que teve fala nos dois
     fica como "Online e presencial".
 - **Aceita Markdown nas notas.** `# título`, `- lista`, `1. lista`, `**negrito**` e `*itálico*` viram formatação,
   digitados ou colados de outro app. As exportações levam a formatação, sem os símbolos.
 - **Avisa quando uma reunião começa.**
-  - Quando o Teams, o Zoom, o Webex, o Slack, o Skype, o GoTo ou o navegador (o Meet e as outras reuniões na web) usa
-    o microfone por mais de uns segundos, um aviso no canto da tela pergunta "Começou uma reunião?", com o **Gravar** e
-    o **Agora não**.
+  - Quando o Teams, o Zoom, o Webex, o Slack, o GoTo, o Skype (no Windows), o FaceTime (no Mac) ou o navegador (o Meet
+    e as outras reuniões na web) usa o microfone por mais de uns segundos, um aviso no canto da tela pergunta "Começou
+    uma reunião?", com o **Gravar** e o **Agora não**.
   - O aviso não tira o foco de onde você está digitando e fecha sozinho em 20 segundos. Com um jogo, um vídeo ou uma
     apresentação em tela cheia, ele espera o fim.
-  - O vTranscript precisa estar aberto, nem que seja só na bandeja.
+  - O vTranscript precisa estar aberto, nem que seja só na bandeja (no Mac, na barra de menus). No Mac, ele espera com
+    a tela bloqueada, mas não enxerga o Foco ("não perturbe").
 - **Lembra de pedir o consentimento.** Ao começar a gravar, o vTranscript traz um texto pronto para colar no chat da
   reunião, com o **Copiar o aviso**. O texto é seu: ele se muda em Configurações › Gravação, onde o aviso e o lembrete
   também se desligam.
@@ -195,13 +224,13 @@ custos mostra o que cada pedido custou, dia a dia, mês a mês.
   **Adicionar à pasta**: na lista, na página da reunião ou no Ao vivo, desde o começo. Com uma pasta aberta, o Importar
   áudio já põe a reunião nela. A seta ao lado de Reuniões recolhe a lista das pastas.
 - **Guarda os anexos.** A planilha que alguém mandou, o PDF da proposta, o print de um slide: eles entram pelo clipe,
-  arrastados do Windows ou colados com o `Ctrl+V`, até 100 MB cada. As imagens abrem no próprio app, e os outros
-  arquivos, no programa padrão do Windows.
+  arrastados de uma pasta ou colados com o `Ctrl+V` (no Mac, `⌘V`), até 100 MB cada. As imagens abrem no próprio app,
+  e os outros arquivos, no programa padrão do sistema.
 - **Exporta** em PDF, DOCX, Markdown, TXT ou SRT, com a ata, as notas, os destaques e a transcrição. Com o áudio
   guardado, também em MP3.
 - **Acha o que foi dito.** O `Ctrl+K` procura nas falas, nas notas, nas atas e nos títulos de todas as reuniões, sem
   acento e sem maiúsculas: "preco" acha "preço".
-- **Tem tema claro, escuro e o liquid glass,** uma janela transparente com o desfoque do Windows.
+- **Tem tema claro, escuro e o liquid glass,** uma janela transparente com o desfoque do sistema.
 
 ![A lista das reuniões de exemplo, com a data, a duração e quem falou em cada uma](imagens/reunioes.webp)
 
@@ -224,8 +253,11 @@ custos mostra o que cada pedido custou, dia a dia, mês a mês.
 | `Ctrl+Alt+=` / `Ctrl+Alt+-` | Com o liquid glass: menos ou mais transparente |
 | `Ctrl+Alt+0` | Com o liquid glass: opaco |
 
-Fechar a janela só a esconde na bandeja, perto do relógio. Para sair, use o "Sair" do ícone da bandeja: ele grava antes as
-notas e a ata que ainda não foram salvas.
+No Mac, os atalhos são os mesmos, com o Control: `⌃⌥T`, `⌃M`, `⌃K`, `⌃⌥=`, `⌃⌥-` e `⌃⌥0`. O print se cola com o `⌘V`,
+como em qualquer app do Mac.
+
+Fechar a janela só a esconde na bandeja, perto do relógio (no Mac, na barra de menus). Para sair, use o "Sair" do ícone
+da bandeja ou, no Mac, o `⌘Q`: ele grava antes as notas e a ata que ainda não foram salvas.
 
 ## Privacidade
 
@@ -238,11 +270,14 @@ notas e a ata que ainda não foram salvas.
   texto das reuniões da pasta, das selecionadas ou de todas, até uns 500 mil caracteres. O áudio e os anexos nunca vão.
   O pedido sai com o aviso para a OpenAI não guardar a resposta.
 - **O aviso de reunião só lê.** Para saber que um app passou a usar o microfone, o vTranscript lê o que o próprio
-  Windows registra para acender o ícone do microfone na barra de tarefas. Ele não escreve nada ali e não guarda o que
-  leu. E não grava sozinho: a gravação só começa quando você clica em **Gravar** ou usa o `Ctrl+Alt+T`.
+  Windows registra para acender o ícone do microfone na barra de tarefas; no Mac, pergunta ao Core Audio quais apps
+  estão com o microfone. Ele não escreve nada ali e não guarda o que leu. E não grava sozinho: a gravação só começa
+  quando você clica em **Gravar** ou usa o `Ctrl+Alt+T`.
 - **Os anexos são cópias.** O original fica onde estava. O que veio da internet ou de um e-mail continua com a marca do
-  Windows, e o Office o abre no Modo Protegido. Um programa ou um script anexado não abre pelo app, só pela pasta.
-- **Os dados são seus.** Eles ficam em `%APPDATA%\br.com.viniciusventura.vtranscript\`: o banco (`vtranscript.db`, um
+  Windows, e o Office o abre no Modo Protegido; no Mac, com a quarentena do Gatekeeper. Um programa ou um script
+  anexado não abre pelo app, só pela pasta.
+- **Os dados são seus.** Eles ficam em `%APPDATA%\br.com.viniciusventura.vtranscript\` (no Mac,
+  `~/Library/Application Support/br.com.viniciusventura.vtranscript/`): o banco (`vtranscript.db`, um
   arquivo SQLite), a config, as vozes, o áudio guardado e os anexos. O "Apagar de vez" apaga a reunião do banco de
   verdade, e os anexos dela saem junto. As conversas do chat de várias reuniões perdem as citações dela, mas o texto das
   respostas fica até você apagar a conversa.
@@ -250,13 +285,15 @@ notas e a ata que ainda não foram salvas.
 ## Atualizar e desinstalar
 
 - **Atualizar:** baixe o instalador novo nesta página e abra. Ele troca o app e mantém as reuniões, os modelos e as
-  configurações.
+  configurações. No Mac, arraste o vTranscript do DMG novo para Aplicativos e substitua o antigo.
   - O app ainda não se atualiza sozinho.
   - Para saber das versões novas, use no GitHub o **Watch › Custom › Releases** desta página.
 - **Fazer uma cópia dos seus dados:** saia do app (bandeja › Sair) e copie a pasta
-  `%APPDATA%\br.com.viniciusventura.vtranscript\`.
+  `%APPDATA%\br.com.viniciusventura.vtranscript\` (no Mac,
+  `~/Library/Application Support/br.com.viniciusventura.vtranscript/`).
 - **Desinstalar:** Configurações do Windows › Apps › vTranscript. Se você marcar o "Delete the application data", saem
-  também as reuniões, os modelos e o pacote da GPU.
+  também as reuniões, os modelos e o pacote da GPU. No Mac, arraste o vTranscript de Aplicativos para o Lixo; para levar
+  também as reuniões e os modelos, apague a pasta dos dados.
 
 ## Perguntas frequentes
 
@@ -274,7 +311,8 @@ transcrição pela nuvem.
 <br>
 
 Não. Sem uma NVIDIA, o vTranscript transcreve no processador com o modelo small, que acompanha a reunião na maioria dos
-computadores. A placa de vídeo permite usar o large-v3-turbo, que erra menos nomes e termos.
+computadores. A placa de vídeo permite usar o large-v3-turbo, que erra menos nomes e termos. No Mac, a transcrição no
+computador é sempre no processador.
 
 </details>
 
@@ -294,6 +332,17 @@ chave. Veja [Privacidade](#privacidade).
 O instalador ainda não tem assinatura de código, que é um certificado pago. Em "O Windows protegeu o computador", clique
 em **Mais informações → Executar assim mesmo**. Para conferir se o arquivo é o publicado, compare o SHA-256 das notas da
 versão com o do seu download, no PowerShell: `Get-FileHash .\vTranscript_*_x64-setup.exe`.
+
+</details>
+
+<details>
+<summary><b>Por que o Mac não abre o app de primeira?</b></summary>
+<br>
+
+O app ainda não é notarizado pela Apple, que pede uma conta paga de desenvolvedor. Libere-o uma vez a cada versão em
+Ajustes do Sistema › Privacidade e Segurança › **Abrir Mesmo Assim** (veja [No Mac](#no-mac)). Para conferir se o
+arquivo é o publicado, compare o SHA-256 das notas da versão com o do seu download, no Terminal:
+`shasum -a 256 vTranscript_*_aarch64.dmg`.
 
 </details>
 
@@ -319,7 +368,8 @@ Gravação, ou no Ao vivo.
 <summary><b>Funciona no Mac ou no Linux?</b></summary>
 <br>
 
-Não. Ele usa partes do Windows para ouvir o áudio do sistema, mostrar a interface e guardar a chave.
+No Mac, sim, com Apple Silicon (M1 ou mais novo) e o macOS 15.5 ou mais novo (veja [No Mac](#no-mac)). No Mac com
+processador Intel, não: as bibliotecas das vozes e do áudio só têm a versão para Apple Silicon. No Linux, também não.
 
 </details>
 
@@ -336,7 +386,8 @@ O código-fonte não está aberto por enquanto. Este repositório guarda as vers
 Abra uma [issue](../../issues) ou fale comigo direto.
 
 Se for um erro, conte o que você fazia na hora. Se puder, mande também o arquivo `vtranscript.log`, que fica em
-`%APPDATA%\br.com.viniciusventura.vtranscript\logs\`.
+`%APPDATA%\br.com.viniciusventura.vtranscript\logs\` (no Mac, em
+`~/Library/Application Support/br.com.viniciusventura.vtranscript/logs/`).
 
 ## Licença
 
@@ -348,5 +399,5 @@ As reuniões, as pessoas e as falas das capturas são inventadas.
 <br>
 
 <p align="center">
-  <sub>Feito por <a href="https://viniciusventura.com.br">Vinícius Ventura</a></sub>
+  <sub>Feito por <a href="https://viniciusventura.com.br">Vinícius Ventura</a> · Versão do Mac por Marina Paffer</sub>
 </p>

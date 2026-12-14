@@ -1,16 +1,18 @@
 # Os componentes de terceiros
 
-O instalador do vTranscript leva componentes de outras pessoas e empresas, cada um com a licença dele. Os termos do
-vTranscript (o arquivo [LICENSE](LICENSE)) não mudam essas licenças.
+O instalador do Windows e o DMG do Mac levam componentes de outras pessoas e empresas, cada um com a licença dele. Os
+termos do vTranscript (o arquivo [LICENSE](LICENSE)) não mudam essas licenças.
 
-Esta lista é a da versão 0.7.0. Ela saiu dos metadados dos pacotes: o `cargo` para o núcleo em Rust, o `pnpm` para a
+Esta lista é a da versão 0.8.0. Ela saiu dos metadados dos pacotes: o `cargo` para o núcleo em Rust, o `pnpm` para a
 interface e os `dist-info` para o motor em Python. Nas licenças, `OR` quer dizer "à escolha de quem usa", e `AND`,
-"as duas valem".
+"as duas valem". As listas abaixo são as do Windows; o que muda no Mac está em [O que muda no Mac](#o-que-muda-no-mac).
 
 - **Onde estão os textos completos:**
-  - os dos pacotes do motor e o do Python vão no próprio app instalado: em
-    `%LOCALAPPDATA%\vTranscript\motor\LICENSE.txt` e nas pastas
-    `%LOCALAPPDATA%\vTranscript\motor\site-packages\<pacote>.dist-info\`;
+  - os dos pacotes do motor e o do Python vão no próprio app instalado:
+    - no Windows, em `%LOCALAPPDATA%\vTranscript\motor\LICENSE.txt` e nas pastas
+      `%LOCALAPPDATA%\vTranscript\motor\site-packages\<pacote>.dist-info\`;
+    - no Mac, em `/Applications/vTranscript.app/Contents/Resources/motor/python/lib/python3.14/LICENSE.txt` e nas
+      pastas `…/motor/python/lib/python3.14/site-packages/<pacote>.dist-info/`;
   - os outros, na página de cada pacote: no [crates.io](https://crates.io) e no [npm](https://www.npmjs.com).
 
 ## O que vai junto com o motor
@@ -95,12 +97,48 @@ interface e os `dist-info` para o motor em Python. Nas licenças, `OR` quer dize
 A fonte é a [Source Serif 4](https://github.com/adobe-fonts/source-serif), da Adobe, sob a SIL Open Font License 1.1. Os
 ícones são do [Phosphor](https://phosphoricons.com), sob a MIT.
 
+## O que muda no Mac
+
+O DMG leva a mesma interface, o mesmo modelo de voz e quase os mesmos pacotes. O que muda:
+
+- **O Python 3.14**, do [python-build-standalone](https://github.com/astral-sh/python-build-standalone), no lugar do
+  embutido do Windows: a licença PSF-2.0. As bibliotecas compiladas nele, como o OpenSSL e o SQLite, seguem as licenças
+  delas.
+- **As bibliotecas do FFmpeg** (`…/site-packages/av/.dylibs/`), que o PyAV traz: a LGPL 3.0 ou mais nova, como no
+  Windows.
+- **O PortAudio**, que o sounddevice traz no lugar do PyAudioWPatch: a licença MIT.
+- **Sem o runtime do Visual C++**, que só serve ao Windows.
+
+### Os pacotes Python do motor no Mac (31)
+
+Os do Windows, menos o PyAudioWPatch e o colorama, e mais estes quatro:
+
+**MIT** (1): sounddevice 0.5.6.
+
+**MIT-0** (1): cffi 2.1.1.
+
+**BSD-3-Clause** (1): pycparser 3.12.
+
+**Apache-2.0** (1): sherpa-onnx-core 1.13.4.
+
+### Os crates do núcleo no Mac
+
+Os do Windows, menos os que só servem a ele (como o windows, o webview2-com e o softbuffer), e mais estes 25, que falam
+com o macOS:
+
+**MIT OR Apache-2.0** (13): base64 0.21.7, core-foundation 0.10.1, core-foundation-sys 0.8.7, core-graphics 0.25.0, core-graphics-types 0.2.0, embed_plist 1.2.2, foreign-types 0.5.0, foreign-types-macros 0.2.4, foreign-types-shared 0.3.1, iana-time-zone 0.1.65, security-framework 3.7.0, security-framework-sys 2.17.0, swift-rs 1.0.9.
+
+**Zlib OR Apache-2.0 OR MIT** (8): dispatch2 0.3.1, objc2-app-kit 0.3.2, objc2-core-foundation 0.3.2, objc2-core-graphics 0.3.2, objc2-exception-helper 0.1.1, objc2-io-surface 0.3.2, objc2-quartz-core 0.3.2, objc2-web-kit 0.3.2.
+
+**MIT** (4): block2 0.6.2, objc2 0.6.5, objc2-encode 4.1.0, objc2-foundation 0.3.2.
+
 ## O que não vai no instalador
 
 O app baixa estes das fontes originais, só quando você escolhe:
 
 - **os modelos do Whisper**, da OpenAI, sob a MIT, nas conversões do faster-whisper, no Hugging Face;
-- **o pacote da GPU** (o cuBLAS e o cuDNN), da NVIDIA, sob a licença da NVIDIA, a partir das rodas dela no PyPI.
+- **o pacote da GPU** (o cuBLAS e o cuDNN), só no Windows, da NVIDIA, sob a licença da NVIDIA, a partir das rodas
+  dela no PyPI.
 
-O WebView2, que mostra a interface, é um componente do Windows. Ele não vai no instalador: no Windows 10, o instalador o
-baixa, se faltar.
+O WebView2, que mostra a interface no Windows, é um componente do sistema. Ele não vai no instalador: no Windows 10, o
+instalador o baixa, se faltar. No Mac, a interface usa o WebKit, que vem no próprio macOS.
