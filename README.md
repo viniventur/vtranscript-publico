@@ -187,6 +187,9 @@ Assistente, o histórico de custos mostra o que cada pedido custou, dia a dia, m
 - **Reconhece as vozes.** Cadastre a sua voz e a de quem costuma estar nas reuniões, falando 12 segundos, e o vTranscript
   põe o nome nas falas. Uma voz que ele não conhece vira um "Falante 1" daquela reunião, que você pode nomear depois: o
   nome entra também na ata que já existe.
+  - O nome se dá também durante a reunião, no Ao vivo: o clique no nome de uma fala, ou nas iniciais de quem falou, ao
+    lado das abas, nomeia o "Falante 1" ou corrige quem a voz reconheceu, e as falas seguintes dele já chegam com o nome.
+  - A voz marcada para guardar se guarda quando a reunião termina, com todas as falas da pessoa.
 - **Faz a ata,** com a [chave da OpenAI](#a-chave-da-openai).
   - Ela vem em tópicos, um assunto por vez, com os próximos passos no fim, cada um com o responsável e o prazo.
   - Depois de gerada, a ata é sua: ela se edita como um texto e se grava sozinha.
@@ -195,6 +198,9 @@ Assistente, o histórico de custos mostra o que cada pedido custou, dia a dia, m
   - Você escolhe o estilo (Conciso, Jornalístico ou Ata formal) e pode dar instruções só para aquela ata.
   - O "Parar e gerar ata" pede a ata quando a reunião termina. O "Parar", ao lado, para sem ela, e a ata se gera
     depois.
+- **Continua a reunião parada.** O **Continuar**, no alto da página da reunião, a leva de volta ao Ao vivo, com as falas,
+  as notas e os destaques de antes, e o que se diz depois entra no fim, no mesmo áudio. Uma linha marca cada volta
+  ("Continuada em 16 dez, 09:12"). A ata que ela já tinha fica, com um aviso de que a parte nova não está nela.
 - **Responde sobre a reunião,** com a [chave da OpenAI](#a-chave-da-openai).
   - A barra embaixo do Ao vivo e da página da reunião recebe perguntas como "quem ficou de mandar o contrato?". A
     resposta vem enquanto é escrita, com as falas citadas pela hora: o clique na citação mostra a fala na transcrição.
