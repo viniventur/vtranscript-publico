@@ -223,9 +223,12 @@ Assistente, o histórico de custos mostra o que cada pedido custou, dia a dia, m
     mandar para a lixeira.
   - A caixa de cada linha marca várias reuniões, para mover, copiar, exportar ou mandar para a lixeira de uma vez. O
     mover e a lixeira têm o **Desfazer**.
-  - Tem destaques (citação, decisão, ação) e uma lixeira de 30 dias.
+  - Tem destaques (citação, decisão, ação) e uma lixeira de 30 dias. O botão direito num destaque ou numa marca abre o
+    menu dela: ir para a reunião ou para a fala, copiar o texto ou a citação, trocar o tipo, escrever a nota ou
+    desmarcar, com o **Desfazer**.
   - O Importar áudio transcreve gravações e vídeos que você já tem.
-  - Se você pedir, o áudio fica guardado, com um player na página da reunião.
+  - Se você pedir, o áudio fica guardado, com um player na página da reunião. O **Tamanho das gravações**, em Reuniões,
+    mostra quanto o áudio de cada reunião ocupa, e o **Abrir a pasta**, nas Configurações, abre a pasta das gravações.
 - **Organiza em pastas.** As pastas ficam na barra lateral, e uma reunião entra em quantas você quiser, pelo
   **Adicionar à pasta**: na lista, na página da reunião ou no Ao vivo, desde o começo. Com uma pasta aberta, o Importar
   áudio já põe a reunião nela. A seta ao lado de Reuniões recolhe a lista das pastas.
@@ -236,6 +239,10 @@ Assistente, o histórico de custos mostra o que cada pedido custou, dia a dia, m
   guardado, também em MP3.
 - **Acha o que foi dito.** O `Ctrl+K` procura nas falas, nas notas, nas atas e nos títulos de todas as reuniões, sem
   acento e sem maiúsculas: "preco" acha "preço".
+- **Acha as opções.** Nas Configurações, cada seção mostra as opções dela na coluna da esquerda, e o **Buscar** (ou o
+  `Ctrl+F`) deixa só as que têm as palavras digitadas.
+- **Avisa das versões novas.** Quando sai uma versão nova, a barra lateral mostra "Versão … disponível", e o clique
+  abre a página dela aqui.
 - **Tem tema claro, escuro e o liquid glass,** uma janela transparente com o desfoque do sistema.
 
 ![A lista das reuniões de exemplo, com a data, a duração e quem falou em cada uma](imagens/reunioes.webp)
@@ -255,11 +262,12 @@ Assistente, o histórico de custos mostra o que cada pedido custou, dia a dia, m
 | `/` | No começo do campo do chat: as receitas |
 | `Ctrl+A` | Em Reuniões, fora de um campo: marca todas as reuniões da tela |
 | `Delete` | Em Reuniões, com o foco numa linha: manda a reunião (ou as marcadas) para a lixeira |
-| `Shift+F10` | Com o foco numa reunião ou numa pasta: abre o menu do botão direito |
+| `Shift+F10` | Com o foco numa reunião, numa pasta ou num destaque: abre o menu do botão direito |
+| `Ctrl+F` | Nas Configurações: vai ao Buscar das opções |
 | `Ctrl+Alt+=` / `Ctrl+Alt+-` | Com o liquid glass: menos ou mais transparente |
 | `Ctrl+Alt+0` | Com o liquid glass: opaco |
 
-No Mac, os atalhos são os mesmos, com o Control: `⌃⌥T`, `⌃M`, `⌃K`, `⌃⌥=`, `⌃⌥-` e `⌃⌥0`. O print se cola com o `⌘V`,
+No Mac, os atalhos são os mesmos, com o Control: `⌃⌥T`, `⌃M`, `⌃K`, `⌃F`, `⌃⌥=`, `⌃⌥-` e `⌃⌥0`. O print se cola com o `⌘V`,
 como em qualquer app do Mac.
 
 Fechar a janela só a esconde na bandeja, perto do relógio (no Mac, na barra de menus). Para sair, use o "Sair" do ícone
@@ -267,7 +275,9 @@ da bandeja ou, no Mac, o `⌘Q`: ele grava antes as notas e a ata que ainda não
 
 ## Privacidade
 
-- **Sem conta, sem servidor, sem telemetria.** A rede só entra para baixar os modelos e para a OpenAI, se você a usar.
+- **Sem conta, sem servidor, sem telemetria.** A rede só entra para baixar os modelos, para a OpenAI, se você a usar, e
+  para perguntar ao GitHub qual é a última versão do app (ao abrir e no máximo a cada 6 horas, sem mandar nada seu). O
+  aviso de versão nova se desliga em Configurações › Privacidade e banco.
 - **O áudio não sai do computador**, a não ser que você escolha a transcrição pela OpenAI.
 - **O áudio só fica guardado se você ligar essa opção**, em Configurações › Gravação. Ele sai sozinho 30 dias depois de
   gravado; o prazo se muda ali.
@@ -292,8 +302,10 @@ da bandeja ou, no Mac, o `⌘Q`: ele grava antes as notas e a ata que ainda não
 
 - **Atualizar:** baixe o instalador novo nesta página e abra. Ele troca o app e mantém as reuniões, os modelos e as
   configurações. No Mac, arraste o vTranscript do DMG novo para Aplicativos e substitua o antigo.
-  - O app ainda não se atualiza sozinho.
-  - Para saber das versões novas, use no GitHub o **Watch › Custom › Releases** desta página.
+  - O app não se atualiza sozinho, mas avisa: desde a 0.10.0, quando sai uma versão nova, a barra lateral mostra
+    "Versão … disponível", e o clique abre a página dela aqui.
+  - Numa versão anterior à 0.10.0, para saber das versões novas, use no GitHub o **Watch › Custom › Releases** desta
+    página.
 - **Fazer uma cópia dos seus dados:** saia do app (bandeja › Sair) e copie a pasta
   `%APPDATA%\br.com.viniciusventura.vtranscript\` (no Mac,
   `~/Library/Application Support/br.com.viniciusventura.vtranscript/`).

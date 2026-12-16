@@ -3,7 +3,7 @@
 O instalador do Windows e o DMG do Mac levam componentes de outras pessoas e empresas, cada um com a licença dele. Os
 termos do vTranscript (o arquivo [LICENSE](LICENSE)) não mudam essas licenças.
 
-Esta lista é a da versão 0.9.0. Ela saiu dos metadados dos pacotes: o `cargo` para o núcleo em Rust, o `pnpm` para a
+Esta lista é a da versão 0.10.0. Ela saiu dos metadados dos pacotes: o `cargo` para o núcleo em Rust, o `pnpm` para a
 interface e os `dist-info` para o motor em Python. Nas licenças, `OR` quer dizer "à escolha de quem usa", e `AND`,
 "as duas valem". As listas abaixo são as do Windows; o que muda no Mac está em [O que muda no Mac](#o-que-muda-no-mac).
 
