@@ -33,7 +33,7 @@ Cada reunião fica guardada com as suas notas e a ata, sem robô na chamada e se
 <p align="center">
   <a href="#baixar-e-instalar"><b>Baixar</b></a> &nbsp;·&nbsp;
   <a href="#primeiros-passos">Primeiros passos</a> &nbsp;·&nbsp;
-  <a href="#a-chave-da-openai">A chave da OpenAI</a> &nbsp;·&nbsp;
+  <a href="#as-chaves-das-ias">As chaves das IAs</a> &nbsp;·&nbsp;
   <a href="#o-que-ele-faz">O que ele faz</a> &nbsp;·&nbsp;
   <a href="#privacidade">Privacidade</a> &nbsp;·&nbsp;
   <a href="#perguntas-frequentes">Perguntas</a>
@@ -51,11 +51,13 @@ vTranscript is a free desktop app for your meetings, for Windows and for Macs wi
   ready-made consent message to paste in the meeting chat.
 - It keeps every meeting with your notes, which take the main screen and accept Markdown, sorted into folders and with
   its attachments (images, spreadsheets, PDFs). Select several meetings to move, copy, export or delete them at once.
-- With your own OpenAI key, it writes the minutes, which you can correct with a plain instruction, and answers questions
-  in a chat: about one meeting, with a "What did I miss" button while it happens, or about a folder, a selection or all
-  of your meetings.
+- With your own key from OpenAI, Anthropic (Claude), DeepSeek or xAI (Grok), it writes the minutes, which you can
+  correct with a plain instruction, and answers questions in a chat: about one meeting, with a "What did I miss" button
+  while it happens, or about a folder, a selection or all of your meetings. The AIs follow the order you choose, and
+  when one runs out of credit, rejects the key or is down, the next one takes over.
 
-Transcription runs on your computer, on an NVIDIA graphics card (Windows only) or on the CPU, or through OpenAI's API.
+Transcription runs on your computer, on an NVIDIA graphics card (Windows only) or on the CPU, or in the cloud, through
+OpenAI, xAI (Grok) or DeepSeek, with your own key.
 There is no account and no server. The interface is in Brazilian Portuguese.
 [Download the latest installer](../../releases/latest).
 
@@ -92,7 +94,9 @@ exportar depois.
   | No processador | o modelo small | 486 MB |
   | Na nuvem da OpenAI | nada | — |
 
-  O download corre enquanto você termina a primeira abertura. Até o modelo chegar, o Ao vivo diz quanto falta.
+  A nuvem é uma fila: a OpenAI, o Grok e o DeepSeek, e o computador, se o modelo estiver baixado. A ordem se ajusta em
+  Configurações › Assistente. O download corre enquanto você termina a primeira abertura. Até o modelo chegar, o Ao
+  vivo diz quanto falta.
 - **O espaço em disco:**
   - o app instalado ocupa uns 320 MB;
   - na placa de vídeo, reserve mais uns 4 GB; no processador, mais 0,5 GB;
@@ -112,12 +116,12 @@ exportar depois.
 
 > [!IMPORTANT]
 > A cada versão nova, os passos 2 e 3 se repetem, porque o DMG novo vem da internet. As permissões do microfone e do
-> áudio do sistema ficam. Quem usa a OpenAI responde de novo à pergunta do Keychain sobre a chave: **Permitir Sempre**,
-> com a senha do Mac.
+> áudio do sistema ficam. Quem usa uma IA responde de novo à pergunta do Keychain sobre cada chave: **Permitir
+> Sempre**, com a senha do Mac.
 
 - **O sistema:** um Mac com Apple Silicon (M1 ou mais novo) e o macOS 15.5 ou mais novo.
-- **Onde transcrever:** no processador, com o modelo small, que a primeira abertura baixa (486 MB), ou na nuvem da
-  OpenAI. O large-v3-turbo fica no limite e pode não acompanhar a reunião ao vivo.
+- **Onde transcrever:** no processador, com o modelo small, que a primeira abertura baixa (486 MB), ou na nuvem (a
+  OpenAI, o Grok ou o DeepSeek). O large-v3-turbo fica no limite e pode não acompanhar a reunião ao vivo.
 - **O espaço em disco:** o app instalado ocupa uns 320 MB, mais o modelo escolhido.
 
 ## Primeiros passos
@@ -127,7 +131,8 @@ exportar depois.
 2. **Escolha onde transcrever.**
    - Com uma placa NVIDIA, o vTranscript sugere a placa de vídeo, com o modelo mais preciso.
    - Sem ela, ele sugere o processador, com o modelo small.
-   - A nuvem da OpenAI não baixa nada, mas pede a [sua chave](#a-chave-da-openai) e manda o áudio para lá.
+   - A nuvem não baixa nada, mas manda o áudio para a IA e pede a [chave](#as-chaves-das-ias) dela. A primeira
+     abertura não pede chave: ela se cola depois, em Configurações › Assistente.
 3. **Ensine o vocabulário:** os nomes de pessoas e de clientes e as siglas que a transcrição deve escrever certo.
 4. **Comece a ouvir** com `Ctrl+Alt+T` (no Mac, `⌃⌥T`), de qualquer lugar do sistema, ou pelo "Começar a ouvir".
    - A reunião online ouve o seu microfone e o áudio do sistema; a presencial, só o microfone.
@@ -139,15 +144,21 @@ exportar depois.
 > Gravar uma reunião pede o aviso a quem está nela. Avise os participantes, e respeite quem não quiser ser gravado. O
 > vTranscript ajuda: ao começar a gravar, ele traz um texto pronto para colar no chat da reunião.
 
-## A chave da OpenAI
+## As chaves das IAs
 
-A transcrição no computador não precisa de chave. A chave da OpenAI só entra em três casos:
+A transcrição no computador não precisa de chave. A chave de uma IA só entra em três casos:
 - **a ata;**
 - **o chat,** sobre uma reunião ou sobre várias;
 - **a transcrição pela nuvem,** se você a escolher.
 
-O pagamento vai para a sua conta na OpenAI, por uso. Numa reunião de 1 hora, a ata custa uns US$ 0,07 no modelo padrão,
-e cada pergunta ao chat, uns US$ 0,003. Uma pergunta sobre várias reuniões custa até uns US$ 0,015.
+O vTranscript fala com quatro IAs, cada uma com a chave dela: a OpenAI, o Claude (da Anthropic), o DeepSeek e o Grok
+(da xAI). Uma basta. Com mais de uma, elas formam uma fila, e quando a da vez falha, a próxima responde (veja
+[Usa as IAs na sua ordem](#o-que-ele-faz)). O Claude não transcreve.
+
+O pagamento vai para a sua conta em cada IA, por uso. Numa reunião de 1 hora, a ata custa uns US$ 0,07 no modelo padrão
+da OpenAI, e cada pergunta ao chat, uns US$ 0,003. Uma pergunta sobre várias reuniões custa até uns US$ 0,015.
+
+Na OpenAI, que vem primeiro na fila:
 
 1. **Crie uma conta na plataforma da OpenAI**, em [platform.openai.com](https://platform.openai.com). Ela é separada do
    ChatGPT: a assinatura do ChatGPT Plus não vale aqui.
@@ -155,10 +166,16 @@ e cada pergunta ao chat, uns US$ 0,003. Uma pergunta sobre várias reuniões cus
    mínimo que a OpenAI pede já dá para muitas atas.
 3. **Crie a chave**, em [API keys](https://platform.openai.com/api-keys), com o "Create new secret key". Copie a chave,
    que começa com `sk-`: ela só aparece uma vez.
-4. **Cole a chave no vTranscript**, em Configurações › Assistente, e clique em **Testar**.
+4. **Cole a chave no vTranscript**, na linha da OpenAI, em Configurações › Assistente, e clique em **Testar**.
 
-A chave fica no Gerenciador de Credenciais do Windows ou no Keychain do Mac, e não num arquivo. Em Configurações ›
-Assistente, o histórico de custos mostra o que cada pedido custou, dia a dia, mês a mês.
+O Claude, o DeepSeek e o Grok seguem o mesmo caminho, cada um na plataforma dele, também separada da assinatura do chat
+e paga à parte: [platform.claude.com](https://platform.claude.com/settings/keys),
+[platform.deepseek.com](https://platform.deepseek.com/api_keys) e [console.x.ai](https://console.x.ai). A chave se
+cola na linha da IA.
+
+As chaves ficam no Gerenciador de Credenciais do Windows ou no Keychain do Mac, uma por IA, e não num arquivo. Em
+Configurações › Assistente, o histórico de custos mostra o que cada pedido custou e em qual IA, dia a dia, mês a mês,
+com o total de cada uma.
 
 ## O que ele faz
 
@@ -190,7 +207,7 @@ Assistente, o histórico de custos mostra o que cada pedido custou, dia a dia, m
   - O nome se dá também durante a reunião, no Ao vivo: o clique no nome de uma fala, ou nas iniciais de quem falou, ao
     lado das abas, nomeia o "Falante 1" ou corrige quem a voz reconheceu, e as falas seguintes dele já chegam com o nome.
   - A voz marcada para guardar se guarda quando a reunião termina, com todas as falas da pessoa.
-- **Faz a ata,** com a [chave da OpenAI](#a-chave-da-openai).
+- **Faz a ata,** com a [chave de uma IA](#as-chaves-das-ias).
   - Ela vem em tópicos, um assunto por vez, com os próximos passos no fim, cada um com o responsável e o prazo.
   - Depois de gerada, a ata é sua: ela se edita como um texto e se grava sozinha.
   - O **Ajustar a ata** corrige o que ela entendeu errado: diga o que mudar ("o que você entendeu como X é Y"), e só
@@ -201,7 +218,7 @@ Assistente, o histórico de custos mostra o que cada pedido custou, dia a dia, m
 - **Continua a reunião parada.** O **Continuar**, no alto da página da reunião, a leva de volta ao Ao vivo, com as falas,
   as notas e os destaques de antes, e o que se diz depois entra no fim, no mesmo áudio. Uma linha marca cada volta
   ("Continuada em 16 dez, 09:12"). A ata que ela já tinha fica, com um aviso de que a parte nova não está nela.
-- **Responde sobre a reunião,** com a [chave da OpenAI](#a-chave-da-openai).
+- **Responde sobre a reunião,** com a [chave de uma IA](#as-chaves-das-ias).
   - A barra embaixo do Ao vivo e da página da reunião recebe perguntas como "quem ficou de mandar o contrato?". A
     resposta vem enquanto é escrita, com as falas citadas pela hora: o clique na citação mostra a fala na transcrição.
   - Durante a reunião, o **O que eu perdi** resume os últimos 5 minutos, começando pelo que perguntaram ou pediram a
@@ -209,7 +226,7 @@ Assistente, o histórico de custos mostra o que cada pedido custou, dia a dia, m
   - O `/` no começo do campo abre as receitas: o Resumo, os Próximos passos e o E-mail de follow-up.
   - A resposta se copia ou vai para as notas, e as conversas ficam guardadas na reunião.
   - O **Expandir** abre o chat na tela toda, com as conversas numa coluna ao lado.
-- **Responde sobre várias reuniões,** com a [chave da OpenAI](#a-chave-da-openai).
+- **Responde sobre várias reuniões,** com a [chave de uma IA](#as-chaves-das-ias).
   - A barra embaixo da tela Reuniões recebe perguntas sobre todas as reuniões ("o que o cliente pediu nas últimas
     semanas?") ou, numa pasta, sobre as dela. Com o mouse em cima de uma pasta, o balão **Perguntar sobre…** já abre o
     chat dela.
@@ -217,6 +234,16 @@ Assistente, o histórico de custos mostra o que cada pedido custou, dia a dia, m
   - Quando as reuniões cabem no pedido (umas 7 reuniões de 1 hora), elas vão inteiras. Quando não cabem, vão a lista
     de todas, os trechos que a busca acha com as palavras da pergunta e as atas.
   - As respostas citam a reunião e a fala, e o clique na citação abre a reunião naquela fala.
+- **Usa as IAs na sua ordem.**
+  - A ata e todos os chats seguem uma fila, em Configurações › Assistente: a OpenAI, o Claude, o DeepSeek e o Grok,
+    nessa ordem, até você mudá-la pelas setas. Cada IA tem o modelo da ata e o do chat, e o **Usar** a tira da fila sem
+    apagar a chave. A IA sem chave fica de fora.
+  - Quando a IA da vez fica sem créditos, chega ao limite de gasto, recusa a chave ou fica fora do ar, o mesmo pedido
+    passa para a próxima, com um aviso: "A OpenAI está sem créditos. Tentando pelo Claude…". Se a troca acontece no
+    meio de uma resposta do chat, ela recomeça na próxima IA.
+  - Embaixo da ata e de cada resposta, uma linha diz qual IA respondeu e com qual modelo.
+  - A transcrição pela nuvem tem a fila dela: a OpenAI, o Grok, o DeepSeek e o No computador, que só entra com o modelo
+    baixado. Ao vivo, o trecho que falhou vai à próxima, sem perder fala, e o Ao vivo diz quem passou a transcrever.
 - **Guarda cada reunião.**
   - A lista mostra a duração e quem falou, com o filtro pelo título ou pelas pessoas.
   - O botão direito numa reunião abre o menu: renomear, mover para uma pasta, copiar a ata ou a transcrição, exportar,
@@ -275,16 +302,27 @@ da bandeja ou, no Mac, o `⌘Q`: ele grava antes as notas e a ata que ainda não
 
 ## Privacidade
 
-- **Sem conta, sem servidor, sem telemetria.** A rede só entra para baixar os modelos, para a OpenAI, se você a usar, e
-  para perguntar ao GitHub qual é a última versão do app (ao abrir e no máximo a cada 6 horas, sem mandar nada seu). O
-  aviso de versão nova se desliga em Configurações › Privacidade e banco.
-- **O áudio não sai do computador**, a não ser que você escolha a transcrição pela OpenAI.
+- **Sem conta, sem servidor, sem telemetria.** A rede só entra para baixar os modelos, para as IAs (a OpenAI, o Claude,
+  o DeepSeek e o Grok), se você as usar, e para perguntar ao GitHub qual é a última versão do app (ao abrir e no máximo
+  a cada 6 horas, sem mandar nada seu). O aviso de versão nova se desliga em Configurações › Privacidade e banco.
+- **O áudio não sai do computador**, a não ser que você escolha a transcrição pela nuvem. Nesse caso, o áudio de cada
+  trecho vai à primeira IA da fila da transcrição (a OpenAI, o Grok ou o DeepSeek), com a sua chave, e à próxima, se
+  ela falhar.
 - **O áudio só fica guardado se você ligar essa opção**, em Configurações › Gravação. Ele sai sozinho 30 dias depois de
   gravado; o prazo se muda ali.
-- **À OpenAI, a ata e o chat levam só o texto:** a transcrição, com quem falou, as notas e as suas instruções (no
+- **À IA, a ata e o chat levam só o texto:** a transcrição, com quem falou, as notas e as suas instruções (no
   Ajustar a ata, também a ata como está; no chat, a pergunta, a ata e a conversa). O chat de várias reuniões leva o
   texto das reuniões da pasta, das selecionadas ou de todas, até uns 500 mil caracteres. O áudio e os anexos nunca vão.
-  O pedido sai com o aviso para a OpenAI não guardar a resposta.
+- **O que cada IA guarda:**
+  - **A OpenAI:** a ata e o chat saem com o aviso para ela não guardar a resposta.
+  - **O Claude:** guarda os pedidos por 30 dias e não os usa para treinar. Não transcreve.
+  - **O Grok:** guarda os pedidos por 30 dias e não os usa para treinar.
+  - **O DeepSeek:** pode usar os pedidos para treinar os modelos (a recusa é só por e-mail a eles) e guarda os dados na
+    China. A documentação dele não diz por quanto tempo guarda o áudio. O app mostra esse aviso em Configurações ›
+    Assistente.
+- **A chave vale para as duas filas.** Uma IA com chave entra também na fila da transcrição, se a transcrição for pela
+  nuvem e o Usar dela estiver ligado ali: o DeepSeek, por exemplo, passa a receber o áudio se as anteriores falharem.
+  Para não mandar o áudio a uma IA, desligue o Usar dela na fila da transcrição.
 - **O aviso de reunião só lê.** Para saber que um app passou a usar o microfone, o vTranscript lê o que o próprio
   Windows registra para acender o ícone do microfone na barra de tarefas; no Mac, pergunta ao Core Audio quais apps
   estão com o microfone. Ele não escreve nada ali e não guarda o que leu. E não grava sozinho: a gravação só começa
@@ -319,8 +357,8 @@ da bandeja ou, no Mac, o `⌘Q`: ele grava antes as notas e a ata que ainda não
 <summary><b>É de graça?</b></summary>
 <br>
 
-Sim, o app é gratuito. Só a OpenAI cobra, na sua conta de lá, pelo que você usar: a ata, o chat e, se você escolher, a
-transcrição pela nuvem.
+Sim, o app é gratuito. Só as IAs cobram, cada uma na sua conta de lá, pelo que você usar: a ata, o chat e, se você
+escolher, a transcrição pela nuvem.
 
 </details>
 
@@ -338,8 +376,8 @@ computador é sempre no processador.
 <summary><b>Meus dados vão para algum lugar?</b></summary>
 <br>
 
-Não, se você transcreve no computador e não usa a ata nem o chat. Os dois mandam o texto da reunião à OpenAI, com a sua
-chave. Veja [Privacidade](#privacidade).
+Não, se você transcreve no computador e não usa a ata nem o chat. Os dois mandam o texto da reunião à IA da vez (a
+OpenAI, o Claude, o DeepSeek ou o Grok), com a sua chave. Veja [Privacidade](#privacidade).
 
 </details>
 
