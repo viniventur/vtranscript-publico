@@ -206,6 +206,10 @@ com o total de cada uma.
   nome entra também na ata que já existe.
   - O nome se dá também durante a reunião, no Ao vivo: o clique no nome de uma fala, ou nas iniciais de quem falou, ao
     lado das abas, nomeia o "Falante 1" ou corrige quem a voz reconheceu, e as falas seguintes dele já chegam com o nome.
+  - As vozes da reunião inteira são comparadas entre si enquanto ela acontece: a fala que ficou com a pessoa errada se
+    acerta sozinha, e quem parecia dois "Falantes" vira um só.
+  - Na dúvida, ele pergunta em vez de adivinhar: "O Falante 2 parece ser Ana", com a fala para conferir. Você confirma, diz
+    que não é ou diz que é outra pessoa. Se dois "Falantes" parecem a mesma pessoa, ele pergunta se junta os dois.
   - A voz marcada para guardar se guarda quando a reunião termina, com todas as falas da pessoa.
 - **Faz a ata,** com a [chave de uma IA](#as-chaves-das-ias).
   - Ela vem em tópicos, um assunto por vez, com os próximos passos no fim, cada um com o responsável e o prazo.

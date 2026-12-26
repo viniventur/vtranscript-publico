@@ -3,7 +3,7 @@
 O instalador do Windows e o DMG do Mac levam componentes de outras pessoas e empresas, cada um com a licença dele. Os
 termos do vTranscript (o arquivo [LICENSE](LICENSE)) não mudam essas licenças.
 
-Esta lista é a da versão 0.11.1. Ela saiu dos metadados dos pacotes: o `cargo` para o núcleo em Rust, o `pnpm` para a
+Esta lista é a da versão 0.12.0. Ela saiu dos metadados dos pacotes: o `cargo` para o núcleo em Rust, o `pnpm` para a
 interface e os `dist-info` para o motor em Python. Nas licenças, `OR` quer dizer "à escolha de quem usa", e `AND`,
 "as duas valem". As listas abaixo são as do Windows; o que muda no Mac está em [O que muda no Mac](#o-que-muda-no-mac).
 
@@ -27,6 +27,10 @@ interface e os `dist-info` para o motor em Python. Nas licenças, `OR` quer dize
 - **O PortAudio**, que o PyAudioWPatch traz: a licença MIT.
 - **O modelo de voz CAM++** (`motor\modelos\speaker_campplus.onnx`), do
   [3D-Speaker](https://github.com/modelscope/3D-Speaker): a Apache 2.0.
+- **O modelo que separa as vozes** (`motor\modelos\segmentacao.onnx`), a segmentação 3.0 da
+  [pyannote](https://huggingface.co/pyannote/segmentation-3.0), convertida pelo
+  [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx): a licença MIT, © 2022 CNRS. O texto dela vai ao lado do modelo, em
+  `motor\modelos\segmentacao-LICENSE.txt`.
 
 ### Os pacotes Python do motor (29)
 
