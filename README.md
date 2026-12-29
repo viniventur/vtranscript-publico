@@ -15,9 +15,9 @@ Cada reunião fica guardada com as suas notas e a ata, sem robô na chamada e se
 [![Baixar para Mac](https://img.shields.io/badge/Baixar_para_Mac-0088B0?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nbm9uZScgc3Ryb2tlPSd3aGl0ZScgc3Ryb2tlLXdpZHRoPScyLjQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgc3Ryb2tlLWxpbmVqb2luPSdyb3VuZCc+PHBhdGggZD0nTTEyIDN2MTInLz48cGF0aCBkPSdtNyAxMCA1IDUgNS01Jy8+PHBhdGggZD0nTTUgMjFoMTQnLz48L3N2Zz4=)](../../releases/latest)
 
 ![Windows 10 e 11](https://img.shields.io/badge/Windows-10%20%C2%B7%2011-4b4745?style=flat-square&labelColor=201E1D)
-![Instalador de 93 MB](https://img.shields.io/badge/instalador-93%20MB-4b4745?style=flat-square&labelColor=201E1D)
+![Instalador de 99 MB](https://img.shields.io/badge/instalador-99%20MB-4b4745?style=flat-square&labelColor=201E1D)
 ![macOS 15.5 ou mais novo, Apple Silicon](https://img.shields.io/badge/macOS-15.5%2B%20%C2%B7%20Apple%20Silicon-4b4745?style=flat-square&labelColor=201E1D)
-![DMG de 119 MB](https://img.shields.io/badge/DMG-119%20MB-4b4745?style=flat-square&labelColor=201E1D)
+![DMG de 124 MB](https://img.shields.io/badge/DMG-124%20MB-4b4745?style=flat-square&labelColor=201E1D)
 ![Grátis](https://img.shields.io/badge/pre%C3%A7o-gr%C3%A1tis-4b4745?style=flat-square&labelColor=201E1D)
 ![Versão de teste](https://img.shields.io/badge/vers%C3%A3o-beta-4b4745?style=flat-square&labelColor=201E1D)
 
@@ -190,6 +190,9 @@ com o total de cada uma.
     fica como "Online e presencial".
 - **Aceita Markdown nas notas.** `# título`, `- lista`, `1. lista`, `**negrito**` e `*itálico*` viram formatação,
   digitados ou colados de outro app. As exportações levam a formatação, sem os símbolos.
+  - O `->` vira uma setinha (→).
+  - O endereço de um site vira link com o espaço ou o Enter, e o clique abre no navegador. O Backspace logo depois
+    desfaz, como no Word.
 - **Avisa quando uma reunião começa.**
   - Quando o Teams, o Zoom, o Webex, o Slack, o GoTo, o Skype (no Windows), o FaceTime (no Mac) ou o navegador (o Meet
     e as outras reuniões na web) usa o microfone por mais de uns segundos, um aviso no canto da tela pergunta "Começou
@@ -228,7 +231,8 @@ com o total de cada uma.
   - Durante a reunião, o **O que eu perdi** resume os últimos 5 minutos, começando pelo que perguntaram ou pediram a
     você. Os minutos se mudam em Configurações › Assistente.
   - O `/` no começo do campo abre as receitas: o Resumo, os Próximos passos e o E-mail de follow-up.
-  - A resposta se copia ou vai para as notas, e as conversas ficam guardadas na reunião.
+  - A resposta se copia ou vai para as notas, só com o texto ou com a hora das falas citadas, e as conversas ficam
+    guardadas na reunião.
   - O **Expandir** abre o chat na tela toda, com as conversas numa coluna ao lado.
 - **Responde sobre várias reuniões,** com a [chave de uma IA](#as-chaves-das-ias).
   - A barra embaixo da tela Reuniões recebe perguntas sobre todas as reuniões ("o que o cliente pediu nas últimas
@@ -260,6 +264,8 @@ com o total de cada uma.
   - O Importar áudio transcreve gravações e vídeos que você já tem.
   - Se você pedir, o áudio fica guardado, com um player na página da reunião. O **Tamanho das gravações**, em Reuniões,
     mostra quanto o áudio de cada reunião ocupa, e o **Abrir a pasta**, nas Configurações, abre a pasta das gravações.
+  - O **Manter gravação**, na página da reunião, no Ao vivo ou no botão direito, guarda o áudio daquela reunião além do
+    prazo.
 - **Organiza em pastas.** As pastas ficam na barra lateral, e uma reunião entra em quantas você quiser, pelo
   **Adicionar à pasta**: na lista, na página da reunião ou no Ao vivo, desde o começo. Com uma pasta aberta, o Importar
   áudio já põe a reunião nela. A seta ao lado de Reuniões recolhe a lista das pastas.
@@ -274,6 +280,8 @@ com o total de cada uma.
   `Ctrl+F`) deixa só as que têm as palavras digitadas.
 - **Avisa das versões novas.** Quando sai uma versão nova, a barra lateral mostra "Versão … disponível", e o clique
   abre a página dela aqui.
+- **Cabe ao lado da reunião.** Com o `Windows` e as setas, a janela divide a tela com a chamada e encolhe até 440 × 400.
+  Estreita, a barra lateral vira só ícones, e as colunas do lado dão lugar ao texto.
 - **Tem tema claro, escuro e o liquid glass,** uma janela transparente com o desfoque do sistema.
 
 ![A lista das reuniões de exemplo, com a data, a duração e quem falou em cada uma](imagens/reunioes.webp)
@@ -313,7 +321,8 @@ da bandeja ou, no Mac, o `⌘Q`: ele grava antes as notas e a ata que ainda não
   trecho vai à primeira IA da fila da transcrição (a OpenAI, o Grok ou o DeepSeek), com a sua chave, e à próxima, se
   ela falhar.
 - **O áudio só fica guardado se você ligar essa opção**, em Configurações › Gravação. Ele sai sozinho 30 dias depois de
-  gravado; o prazo se muda ali.
+  gravado; o prazo se muda ali. A reunião com o **Manter gravação** ligado fica fora do prazo e do "Apagar todo o
+  áudio".
 - **À IA, a ata e o chat levam só o texto:** a transcrição, com quem falou, as notas e as suas instruções (no
   Ajustar a ata, também a ata como está; no chat, a pergunta, a ata e a conversa). O chat de várias reuniões leva o
   texto das reuniões da pasta, das selecionadas ou de todas, até uns 500 mil caracteres. O áudio e os anexos nunca vão.
